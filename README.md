@@ -2,7 +2,11 @@
 
 This repository contains the production landing page for `thecreatorlab.online`.
 
-The checkout uses Whop's hosted checkout for plan `plan_EpMzrh54jbZxQ`. Do not
-replace it with a raw `whop.com` iframe: Whop blocks normal product and checkout
-pages from being framed. Hosted checkout keeps card and eligible wallet payment
-methods on Whop's verified domain.
+The checkout uses Whop's official embedded checkout loader for plan
+`plan_EpMzrh54jbZxQ`, with a hosted-checkout fallback. The `/api/country`
+function reads Vercel's IP-country header before mounting the checkout so the
+buyer's billing country is preselected.
+
+The Apple Pay verification file is proxied through `vercel.json`. The production
+domain must also be registered in Whop's embedded-checkout payment-domain
+settings before Apple Pay appears on supported Safari and iOS devices.
