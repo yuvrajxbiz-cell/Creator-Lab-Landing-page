@@ -1,8 +1,28 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@font-face {
+  font-family: "FFF Acid Grotesk";
+  src: url("/assets/fonts/acid-grotesk-bold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FFF Acid Grotesk";
+  src: url("/assets/fonts/acid-grotesk-extrabold.otf") format("opentype");
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+}
+
 :root {
   --cl-cyan: #22d3ee;
   --cl-blue: #3b82f6;
   --cl-warm: #ff6b35;
   --cl-ink: #05070a;
+  --cl-body-font: "Inter", Arial, sans-serif;
+  --cl-display-font: "FFF Acid Grotesk", "Inter", Arial, sans-serif;
   --cl-scroll: 0;
   --cl-drift: 0px;
 }
@@ -15,7 +35,27 @@ html {
 body {
   position: relative;
   isolation: isolate;
+  font-family: var(--cl-body-font);
   background-color: var(--cl-ink);
+}
+
+.font-sans {
+  font-family: var(--cl-body-font) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+h1 *,
+h2 *,
+h3 *,
+h4 *,
+h5 *,
+h6 * {
+  font-family: var(--cl-display-font) !important;
 }
 
 body::before {
